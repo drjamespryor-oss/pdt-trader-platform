@@ -1,0 +1,52 @@
+type VirtualPosition = 
+ record {
+   avgCost: float64;
+   currentValue: float64;
+   profitLoss: float64;
+   quantity: nat;
+ };
+type StockPrice = 
+ record {
+   price: float64;
+   timestamp: int;
+ };
+type StockMeta = 
+ record {
+   companyName: text;
+   currentPrice: float64;
+   marketCap: float64;
+   sector: text;
+   symbol: text;
+ };
+type StockData = 
+ record {
+   meta: StockMeta;
+   priceHistory: vec StockPrice;
+ };
+type PaperTrade = 
+ record {
+   action: text;
+   price: float64;
+   quantity: nat;
+   symbol: text;
+   timestamp: int;
+   totalValue: float64;
+ };
+service : {
+  addStock: (symbol: text, companyName: text, sector: text, marketCap:
+   float64, initialPrice: float64) -> ();
+  getAllStocks: () -> (vec record {
+                             text;
+                             StockData;
+                           }) query;
+  getPaperPortfolio: () -> (float64,
+   vec record {
+         text;
+         VirtualPosition;
+       }) query;
+  getPaperTradeHistory: () -> (vec PaperTrade) query;
+  /// Paper Trading Functions
+  placePaperTrade: (symbol: text, action: text, quantity: nat) -> (opt text);
+  processPriceChanges: () -> ();
+  updatePriceAsync: (symbol: text, newPrice: float64) -> ();
+}

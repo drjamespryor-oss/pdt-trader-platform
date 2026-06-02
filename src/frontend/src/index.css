@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --background: 0.98 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0 0;
+    --primary: 0.45 0.15 142;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.96 0 0;
+    --secondary-foreground: 0.15 0 0;
+    --muted: 0.96 0 0;
+    --muted-foreground: 0.5 0 0;
+    --accent: 0.96 0 0;
+    --accent-foreground: 0.15 0 0;
+    --destructive: 0.58 0.24 27;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.45 0.15 142;
+    --chart-1: 0.7 0.25 142;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+    --bull-green: 0.75 0.28 142;
+    --bear-red: 0.58 0.24 27;
+    --dark-bg: 0.18 0 0;
+    --darker-bg: 0.15 0 0;
+  }
+
+  .dark {
+    --background: 0.15 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.19 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.22 0 0;
+    --popover-foreground: 0.95 0 0;
+    --primary: 0.75 0.28 142;
+    --primary-foreground: 0.15 0 0;
+    --secondary: 0.22 0 0;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.25 0 0;
+    --muted-foreground: 0.65 0 0;
+    --accent: 0.28 0 0;
+    --accent-foreground: 0.95 0 0;
+    --destructive: 0.58 0.24 27;
+    --destructive-foreground: 0.95 0 0;
+    --border: 0.28 0 0;
+    --input: 0.25 0 0;
+    --ring: 0.75 0.28 142;
+    --chart-1: 0.75 0.28 142;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.77 0.19 70;
+    --chart-4: 0.63 0.27 304;
+    --chart-5: 0.65 0.25 16;
+    --bull-green: 0.75 0.28 142;
+    --bear-red: 0.58 0.24 27;
+    --dark-bg: 0.18 0 0;
+    --darker-bg: 0.15 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  .text-bull {
+    color: oklch(var(--bull-green));
+  }
+  .text-bear {
+    color: oklch(var(--bear-red));
+  }
+  .bg-bull {
+    background-color: oklch(var(--bull-green));
+  }
+  .bg-bear {
+    background-color: oklch(var(--bear-red));
+  }
+  .border-bull {
+    border-color: oklch(var(--bull-green));
+  }
+  .tab-indicator {
+    @apply relative inline-block px-4 py-2 text-sm font-medium transition-colors;
+  }
+  .tab-indicator-active {
+    @apply text-bull border-b-2 border-bull;
+  }
+  .tab-indicator-inactive {
+    @apply text-muted-foreground hover:text-foreground;
+  }
+  .progress-bar-bull {
+    background-color: oklch(var(--bull-green));
+  }
+  .progress-bar-warning {
+    background-color: oklch(0.63 0.27 304);
+  }
+  .progress-bar-bear {
+    background-color: oklch(var(--bear-red));
+  }
+  .card-interactive {
+    @apply transition-all duration-200;
+  }
+  .card-interactive:hover {
+    box-shadow: 0 4px 20px oklch(var(--bull-green) / 0.15);
+    border-color: oklch(var(--bull-green) / 0.3);
+  }
+  .expand-icon {
+    @apply transition-transform duration-200;
+  }
+  .expand-icon-open {
+    @apply rotate-180;
+  }
+}
+
+.trader-card {
+  @apply p-4 rounded-lg border border-border transition-colors duration-200 cursor-pointer;
+  background-color: oklch(var(--card) / 0.5);
+}
+.trader-card:hover {
+  background-color: oklch(var(--card) / 0.8);
+}
+
+.trader-card-risk-high {
+  @apply border-l-4 border-l-destructive;
+}
+
+.trader-card-risk-medium {
+  @apply border-l-4 border-l-accent;
+}
+
+.trader-card-risk-low {
+  @apply border-l-4 border-l-bull;
+}
+
+.pit-order-item {
+  @apply flex items-center justify-between px-3 py-2 text-xs font-mono;
+  border-bottom: 1px solid oklch(var(--border) / 0.3);
+}
+
+.pit-order-bid {
+  @apply text-bull;
+}
+
+.pit-order-ask {
+  @apply text-bear;
+}
+
+.trader-persona-select {
+  @apply grid grid-cols-2 md:grid-cols-3 gap-2;
+}
+
+.reference-section {
+  @apply space-y-4 p-6;
+}
+
+.reference-card-title {
+  @apply text-sm font-semibold text-foreground;
+}
+
+.reference-card-desc {
+  @apply text-xs text-muted-foreground mt-1;
+}
+
+.pit-scroll-container {
+  @apply h-64 overflow-y-auto rounded;
+  background-color: oklch(var(--card) / 0.3);
+  border: 1px solid oklch(var(--border) / 0.2);
+}

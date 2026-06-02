@@ -1,0 +1,21 @@
+{
+  "overview": "PDT Trader Platform — a responsive dark-themed trading dashboard with live stock graphs, paper trading, a trading floor simulator, trader type personas, and an educational reference section.",
+  "features": [
+    "Live stock price graph with bull/bear trend colors",
+    "Interactive paper trading with buy/sell cards",
+    "Trading floor simulator with animated open outcry pit",
+    "6 selectable trader personas with unique mechanics",
+    "Portfolio dashboard with P&L tracking",
+    "Learn section with trader type reference cards and open outcry guide"
+  ],
+  "category": "trading-platform",
+  "tags": [
+    "trading",
+    "finance",
+    "stocks",
+    "simulator",
+    "dashboard",
+    "dark-theme"
+  ],
+  "last_updated": "2026-05-26T16:37:51.951Z"
+}

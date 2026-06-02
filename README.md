@@ -1,2 +1,3 @@
-# pdt-trader-platform
-Exported from Caffeine project: PDT Trader Platform
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

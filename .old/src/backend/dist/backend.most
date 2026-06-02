@@ -1,0 +1,62 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaperTrade__532783906 =
+  {
+    action : Text;
+    price : Float;
+    quantity : Nat;
+    symbol : Text;
+    timestamp : Int;
+    totalValue : Float
+  };
+type StockData__263377327 =
+  {meta : StockMeta__127863401; priceHistory : [StockPrice__66046470]};
+type StockMeta__127863401 =
+  {
+    companyName : Text;
+    currentPrice : Float;
+    marketCap : Float;
+    sector : Text;
+    symbol : Text
+  };
+type StockPrice__66046470 = {price : Float; timestamp : Int};
+type VirtualPosition__629336586 =
+  {avgCost : Float; currentValue : Float; profitLoss : Float; quantity : Nat};
+actor {
+  stable var cashBalance : Float;
+  stable priceChangeQueue :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?(Text, Float)]];
+      var elementIndex : Nat__490723111
+    };
+  stable stocks :
+    {
+      var root : Node__46230540<Text, StockData__263377327>;
+      var size : Nat__490723111
+    };
+  stable var virtualPortfolio :
+    {
+      positions : Map__605269027<Text, VirtualPosition__629336586>;
+      tradeHistory : List__415060402<PaperTrade__532783906>
+    }
+};
